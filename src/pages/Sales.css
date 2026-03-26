@@ -1,0 +1,43 @@
+/* ==========================================
+   Sales Page
+   ========================================== */
+
+.sales-page {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.payment-history {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.payment-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  background: var(--bg-secondary);
+  border-radius: 8px;
+  font-size: 0.85rem;
+}
+
+.payment-date {
+  color: var(--text-muted);
+  min-width: 100px;
+}
+
+.payment-method {
+  color: var(--text-secondary);
+  text-transform: capitalize;
+  flex: 1;
+  text-align: center;
+}
+
+.payment-amount {
+  font-weight: 600;
+  color: var(--primary);
+  min-width: 80px;
+  text-align: right;
+}

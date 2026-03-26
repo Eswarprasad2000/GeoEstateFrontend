@@ -1,0 +1,80 @@
+/* ==========================================
+   Reserve Plot Page
+   ========================================== */
+
+.reserve-plot-page {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.reserve-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.reserve-content {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 20px;
+}
+
+.reserve-plot-summary,
+.reserve-form-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 24px;
+}
+
+.reserve-plot-summary h3,
+.reserve-form-card h3 {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 20px;
+}
+
+.summary-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.summary-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.summary-item span {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.summary-item strong {
+  font-size: 0.95rem;
+  color: var(--text-primary);
+}
+
+.price-highlight {
+  color: var(--primary) !important;
+  font-size: 1.1rem !important;
+}
+
+.form-error {
+  padding: 10px 16px;
+  background: rgba(239, 68, 68, 0.08);
+  color: #ef4444;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  margin-bottom: 16px;
+}
+
+@media (max-width: 768px) {
+  .reserve-content {
+    grid-template-columns: 1fr;
+  }
+}

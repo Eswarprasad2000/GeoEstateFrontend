@@ -1,0 +1,513 @@
+/* ==========================================
+   Dashboard Map Styles
+   ========================================== */
+
+.dashboard-map-wrapper {
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  margin-bottom: 24px;
+  transition: all 0.3s ease;
+}
+
+.dashboard-map-wrapper.expanded {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1000;
+  border-radius: 0;
+  margin: 0;
+}
+
+.dashboard-map-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 500px;
+  gap: 12px;
+  color: var(--text-muted);
+}
+
+/* ---- Stats Bar ---- */
+.dmap-stats-bar {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 12px 20px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.dmap-stat {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 16px;
+  border-radius: 8px;
+  font-size: 0.82rem;
+}
+
+.dmap-stat-num {
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--text-primary);
+}
+
+.dmap-stat-lbl {
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.dmap-stat.available .dmap-stat-num { color: #10b981; }
+.dmap-stat.reserved .dmap-stat-num { color: #f59e0b; }
+.dmap-stat.sold .dmap-stat-num { color: #ef4444; }
+
+/* ---- Map Container ---- */
+.dmap-container {
+  position: relative;
+  height: 560px;
+}
+
+.dashboard-map-wrapper.expanded .dmap-container {
+  height: calc(100vh - 56px);
+}
+
+/* ---- Map Controls ---- */
+.dmap-controls {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  background: var(--surface);
+  border-radius: 10px;
+  padding: 4px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.25);
+  border: 1px solid var(--border);
+}
+
+.dmap-ctrl-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.dmap-ctrl-btn:hover {
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+}
+
+.dmap-ctrl-btn.active {
+  background: var(--primary);
+  color: #fff;
+}
+
+/* ---- Legend ---- */
+.dmap-legend {
+  position: absolute;
+  bottom: 12px;
+  right: 12px;
+  z-index: 1000;
+  display: flex;
+  gap: 12px;
+  padding: 8px 14px;
+  background: var(--surface);
+  border-radius: 10px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.25);
+  border: 1px solid var(--border);
+}
+
+.dmap-legend-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.dmap-legend-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+}
+
+/* ---- Layout Panel (left sidebar) ---- */
+.dmap-panel {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  bottom: 12px;
+  z-index: 1000;
+  display: flex;
+  transition: all 0.25s ease;
+}
+
+.dmap-panel-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  background: var(--surface);
+  border-radius: 0 8px 8px 0;
+  cursor: pointer;
+  border: 1px solid var(--border);
+  border-left: none;
+  color: var(--text-muted);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  transition: all 0.15s ease;
+}
+
+.dmap-panel-toggle:hover {
+  color: var(--text-primary);
+  background: var(--bg-secondary);
+}
+
+.dmap-panel-content {
+  width: 280px;
+  background: var(--surface);
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.dmap-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px 10px;
+}
+
+.dmap-panel-header h3 {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.dmap-panel-clear {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--primary);
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.dmap-panel-clear:hover {
+  text-decoration: underline;
+}
+
+/* Search */
+.dmap-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 12px 10px;
+  padding: 7px 10px;
+  background: var(--bg-secondary);
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+}
+
+.dmap-search input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  font-size: 0.82rem;
+  color: var(--text-primary);
+  outline: none;
+  font-family: inherit;
+}
+
+.dmap-search-clear {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--text-muted);
+  padding: 2px;
+}
+
+/* Layout List */
+.dmap-layout-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0 12px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.dmap-layout-item {
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.dmap-layout-item:hover {
+  background: var(--bg-secondary);
+  border-color: var(--primary);
+}
+
+.dmap-layout-item.selected {
+  background: var(--primary-soft);
+  border-color: var(--primary);
+}
+
+.dmap-layout-item-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 4px;
+}
+
+.dmap-layout-name {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.dmap-layout-count {
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  background: var(--bg-secondary);
+  padding: 2px 8px;
+  border-radius: 10px;
+}
+
+.dmap-layout-loc {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  display: block;
+  margin-bottom: 6px;
+}
+
+/* Mini Status Bar */
+.dmap-layout-bar {
+  display: flex;
+  height: 4px;
+  border-radius: 2px;
+  overflow: hidden;
+  gap: 1px;
+  margin-bottom: 8px;
+}
+
+.dmap-bar-seg {
+  border-radius: 2px;
+  transition: flex 0.3s ease;
+}
+
+.dmap-bar-seg.available { background: #10b981; }
+.dmap-bar-seg.reserved { background: #f59e0b; }
+.dmap-bar-seg.sold { background: #ef4444; }
+.dmap-bar-seg.empty { background: var(--border); }
+
+.dmap-layout-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.dmap-action-btn {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  font-size: 0.72rem;
+  font-weight: 500;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--text-secondary);
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.15s ease;
+}
+
+.dmap-action-btn:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.dmap-empty {
+  text-align: center;
+  padding: 20px 0;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+/* ---- Plot Number Tooltip ---- */
+.plot-number-tooltip {
+  background: rgba(0, 0, 0, 0.75) !important;
+  border: none !important;
+  border-radius: 4px !important;
+  color: #fff !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  padding: 2px 6px !important;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3) !important;
+  white-space: nowrap !important;
+}
+
+.plot-number-tooltip::before {
+  display: none !important;
+}
+
+/* ---- Selected Plot Popup ---- */
+.dmap-plot-popup {
+  position: absolute;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1001;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 16px 20px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  min-width: 260px;
+  max-width: 360px;
+}
+
+.dmap-popup-close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--text-muted);
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  border-radius: 6px;
+  transition: background 0.15s ease;
+}
+
+.dmap-popup-close:hover {
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+}
+
+.dmap-popup-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.dmap-popup-header strong {
+  font-size: 1rem;
+  color: var(--text-primary);
+}
+
+.dmap-popup-status {
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 12px;
+  text-transform: capitalize;
+}
+
+.dmap-popup-status.available {
+  background: rgba(16, 185, 129, 0.15);
+  color: #10b981;
+}
+
+.dmap-popup-status.reserved {
+  background: rgba(245, 158, 11, 0.15);
+  color: #f59e0b;
+}
+
+.dmap-popup-status.sold {
+  background: rgba(239, 68, 68, 0.15);
+  color: #ef4444;
+}
+
+.dmap-popup-row {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  margin-bottom: 4px;
+}
+
+.dmap-popup-row strong {
+  color: var(--text-primary);
+}
+
+.dmap-popup-row.price strong {
+  color: #10b981;
+}
+
+.dmap-popup-view-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  margin-top: 12px;
+  padding: 8px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  background: var(--primary);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-family: inherit;
+  transition: opacity 0.15s ease;
+}
+
+.dmap-popup-view-btn:hover {
+  opacity: 0.9;
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 768px) {
+  .dmap-container {
+    height: 400px;
+  }
+
+  .dmap-panel-content {
+    width: 240px;
+  }
+
+  .dmap-stats-bar {
+    flex-wrap: wrap;
+    gap: 4px;
+    padding: 8px 12px;
+  }
+
+  .dmap-stat {
+    padding: 4px 10px;
+  }
+
+  .dmap-plot-popup {
+    left: 12px;
+    right: 12px;
+    transform: none;
+    min-width: auto;
+  }
+}

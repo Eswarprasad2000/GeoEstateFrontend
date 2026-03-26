@@ -1,0 +1,518 @@
+/* ==========================================
+   GeoEstate - Sign In Page Styles
+   ========================================== */
+
+.signin-container {
+  display: flex;
+  min-height: 100vh;
+  background: #fafbfc;
+}
+
+/* ---- Hero Panel (Left) ---- */
+.signin-hero {
+  flex: 1;
+  position: relative;
+  background: linear-gradient(135deg, #0a4f31 0%, #0f6b42 30%, #148c54 60%, #1a9e5e 100%);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+
+.hero-overlay {
+  position: relative;
+  z-index: 2;
+  padding: 60px;
+  width: 100%;
+}
+
+.hero-content {
+  max-width: 520px;
+}
+
+.hero-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 48px;
+}
+
+.hero-logo .logo-icon {
+  width: 44px;
+  height: 44px;
+}
+
+.hero-logo .logo-text {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: -0.5px;
+}
+
+.hero-title {
+  font-size: 3rem;
+  font-weight: 800;
+  color: #fff;
+  line-height: 1.15;
+  margin-bottom: 20px;
+  letter-spacing: -1px;
+}
+
+.hero-subtitle {
+  font-size: 1.1rem;
+  color: rgba(255, 255, 255, 0.8);
+  line-height: 1.7;
+  margin-bottom: 48px;
+  max-width: 420px;
+}
+
+.hero-stats {
+  display: flex;
+  gap: 40px;
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.stat-number {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+.stat-label {
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.65);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* Floating shapes */
+.hero-shapes {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.shape {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.shape-1 {
+  width: 400px;
+  height: 400px;
+  top: -100px;
+  right: -100px;
+  animation: float 8s ease-in-out infinite;
+}
+
+.shape-2 {
+  width: 250px;
+  height: 250px;
+  bottom: -50px;
+  left: -60px;
+  animation: float 6s ease-in-out infinite reverse;
+}
+
+.shape-3 {
+  width: 150px;
+  height: 150px;
+  bottom: 30%;
+  right: 10%;
+  background: rgba(255, 255, 255, 0.08);
+  animation: float 10s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-20px) scale(1.05); }
+}
+
+/* ---- Form Panel (Right) ---- */
+.signin-form-panel {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+  max-width: 580px;
+}
+
+.form-wrapper {
+  width: 100%;
+  max-width: 420px;
+}
+
+.mobile-logo {
+  display: none;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 32px;
+}
+
+.mobile-logo .logo-icon {
+  width: 36px;
+  height: 36px;
+}
+
+.mobile-logo .logo-text {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #0f6b42;
+  letter-spacing: -0.5px;
+}
+
+.form-header {
+  margin-bottom: 32px;
+}
+
+.form-header h2 {
+  font-size: 1.85rem;
+  font-weight: 700;
+  color: #1a1a2e;
+  margin-bottom: 8px;
+  letter-spacing: -0.5px;
+}
+
+.form-header p {
+  font-size: 0.95rem;
+  color: #7a7a8e;
+}
+
+/* ---- Error & Loading ---- */
+.signin-error {
+  padding: 12px 16px;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: 10px;
+  color: #dc2626;
+  font-size: 0.88rem;
+  font-weight: 500;
+}
+
+.signin-btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+.signin-spinner {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  border: 2.5px solid rgba(255, 255, 255, 0.3);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 0.6s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ---- Divider ---- */
+.divider {
+  position: relative;
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.divider::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: #e8e8f0;
+}
+
+.divider span {
+  position: relative;
+  padding: 0 16px;
+  background: #fafbfc;
+  font-size: 0.82rem;
+  color: #9a9ab0;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* ---- Form ---- */
+.signin-form {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.input-group label {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #2a2a3e;
+}
+
+.input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input-icon {
+  position: absolute;
+  left: 16px;
+  color: #b0b0c4;
+  font-size: 18px;
+  pointer-events: none;
+}
+
+.input-wrapper input {
+  width: 100%;
+  padding: 14px 48px 14px 48px;
+  border: 1.5px solid #e4e4ef;
+  border-radius: 12px;
+  font-size: 0.95rem;
+  color: #1a1a2e;
+  background: #fff;
+  transition: all 0.2s ease;
+  outline: none;
+}
+
+.input-wrapper input::placeholder {
+  color: #b8b8cc;
+}
+
+.input-wrapper input:focus {
+  border-color: #0f6b42;
+  box-shadow: 0 0 0 4px rgba(15, 107, 66, 0.1);
+}
+
+.toggle-password {
+  position: absolute;
+  right: 14px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #b0b0c4;
+  display: flex;
+  align-items: center;
+  padding: 4px;
+  transition: color 0.2s;
+}
+
+.toggle-password:hover {
+  color: #0f6b42;
+}
+
+/* ---- Form Options ---- */
+.form-options {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.checkbox-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  font-size: 0.88rem;
+  color: #5a5a6e;
+  position: relative;
+  padding-left: 28px;
+  user-select: none;
+}
+
+.checkbox-wrapper input {
+  position: absolute;
+  opacity: 0;
+  cursor: pointer;
+  height: 0;
+  width: 0;
+}
+
+.checkmark {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 20px;
+  height: 20px;
+  border: 1.5px solid #d4d4e4;
+  border-radius: 6px;
+  background: #fff;
+  transition: all 0.2s;
+}
+
+.checkbox-wrapper input:checked ~ .checkmark {
+  background: #0f6b42;
+  border-color: #0f6b42;
+}
+
+.checkbox-wrapper input:checked ~ .checkmark::after {
+  content: '';
+  position: absolute;
+  left: 6px;
+  top: 2px;
+  width: 5px;
+  height: 10px;
+  border: solid #fff;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+.forgot-link {
+  font-size: 0.88rem;
+  color: #0f6b42;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.2s;
+}
+
+.forgot-link:hover {
+  color: #0a4f31;
+  text-decoration: underline;
+}
+
+/* ---- Sign In Button ---- */
+.signin-btn {
+  width: 100%;
+  padding: 15px;
+  background: linear-gradient(135deg, #0f6b42 0%, #1a9e5e 100%);
+  color: #fff;
+  border: none;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  letter-spacing: 0.3px;
+  position: relative;
+  overflow: hidden;
+}
+
+.signin-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, #0a4f31 0%, #148c54 100%);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.signin-btn:hover::before {
+  opacity: 1;
+}
+
+.signin-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(15, 107, 66, 0.35);
+}
+
+.signin-btn:active {
+  transform: translateY(0);
+}
+
+.signin-btn span {
+  position: relative;
+  z-index: 1;
+}
+
+/* ---- Sign Up Prompt ---- */
+.signup-prompt {
+  text-align: center;
+  margin-top: 28px;
+  font-size: 0.92rem;
+  color: #7a7a8e;
+}
+
+.signup-prompt a {
+  color: #0f6b42;
+  text-decoration: none;
+  font-weight: 600;
+  transition: color 0.2s;
+}
+
+.signup-prompt a:hover {
+  color: #0a4f31;
+  text-decoration: underline;
+}
+
+/* ==========================================
+   Responsive Design
+   ========================================== */
+
+/* Tablet */
+@media (max-width: 1024px) {
+  .signin-hero {
+    flex: 0.8;
+  }
+
+  .hero-overlay {
+    padding: 40px;
+  }
+
+  .hero-title {
+    font-size: 2.4rem;
+  }
+
+  .hero-stats {
+    gap: 28px;
+  }
+
+  .stat-number {
+    font-size: 1.3rem;
+  }
+}
+
+/* Mobile Landscape / Small Tablet */
+@media (max-width: 768px) {
+  .signin-container {
+    flex-direction: column;
+  }
+
+  .signin-hero {
+    display: none;
+  }
+
+  .mobile-logo {
+    display: flex;
+  }
+
+  .signin-form-panel {
+    max-width: 100%;
+    padding: 32px 24px;
+    min-height: 100vh;
+  }
+
+  .form-wrapper {
+    max-width: 440px;
+    margin: 0 auto;
+  }
+
+}
+
+/* Small Mobile */
+@media (max-width: 480px) {
+  .signin-form-panel {
+    padding: 24px 20px;
+  }
+
+  .form-header h2 {
+    font-size: 1.5rem;
+  }
+
+  .hero-title {
+    font-size: 1.8rem;
+  }
+}

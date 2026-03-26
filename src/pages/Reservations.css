@@ -1,0 +1,82 @@
+/* ==========================================
+   Reservations Page
+   ========================================== */
+
+.reservations-page {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.status-pill.active {
+  background: rgba(59, 130, 246, 0.1);
+  color: #3b82f6;
+}
+
+.status-pill.converted {
+  background: rgba(16, 185, 129, 0.1);
+  color: #10b981;
+}
+
+.status-pill.cancelled {
+  background: rgba(107, 114, 128, 0.1);
+  color: #6b7280;
+}
+
+.status-pill.pending {
+  background: rgba(245, 158, 11, 0.1);
+  color: #f59e0b;
+}
+
+.status-pill.completed {
+  background: rgba(16, 185, 129, 0.1);
+  color: #10b981;
+}
+
+.status-pill.partial {
+  background: rgba(139, 92, 246, 0.1);
+  color: #8b5cf6;
+}
+
+/* Table Action Buttons */
+.btn-table-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface);
+  font-size: 0.78rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-family: inherit;
+  white-space: nowrap;
+}
+
+.btn-table-action.convert {
+  color: #10b981;
+  border-color: rgba(16, 185, 129, 0.3);
+}
+
+.btn-table-action.convert:hover {
+  background: rgba(16, 185, 129, 0.08);
+}
+
+.btn-table-action.cancel {
+  color: #ef4444;
+  border-color: rgba(239, 68, 68, 0.3);
+}
+
+.btn-table-action.cancel:hover {
+  background: rgba(239, 68, 68, 0.08);
+}
+
+.btn-table-action.view {
+  color: var(--primary);
+  border-color: rgba(15, 107, 66, 0.3);
+}
+
+.btn-table-action.view:hover {
+  background: var(--primary-soft);
+}

@@ -1,0 +1,108 @@
+/* ==========================================
+   GeoEstate - Global Styles & Theme Variables
+   ========================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+/* ---- Light Theme (Default) ---- */
+:root,
+[data-theme='light'] {
+  --primary: #0f6b42;
+  --primary-light: #1a9e5e;
+  --primary-soft: rgba(15, 107, 66, 0.08);
+  --primary-glow: rgba(15, 107, 66, 0.12);
+
+  --bg: #f4f5f7;
+  --bg-secondary: #eef0f4;
+  --surface: #ffffff;
+  --border: #e4e4ef;
+
+  --text-primary: #1a1a2e;
+  --text-secondary: #4a4a5e;
+  --text-muted: #9a9ab0;
+
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.08);
+  --shadow-lg: 0 8px 30px rgba(0, 0, 0, 0.1);
+
+  --sidebar-width: 260px;
+  --sidebar-collapsed: 78px;
+  --header-height: 68px;
+}
+
+/* ---- Dark Theme ---- */
+[data-theme='dark'] {
+  --primary: #22c55e;
+  --primary-light: #4ade80;
+  --primary-soft: rgba(34, 197, 94, 0.1);
+  --primary-glow: rgba(34, 197, 94, 0.15);
+
+  --bg: #0f1117;
+  --bg-secondary: #1a1d27;
+  --surface: #161822;
+  --border: #2a2d3a;
+
+  --text-primary: #e8e8f0;
+  --text-secondary: #a0a0b8;
+  --text-muted: #6a6a82;
+
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.2);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.3);
+  --shadow-lg: 0 8px 30px rgba(0, 0, 0, 0.4);
+}
+
+/* ---- Reset ---- */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+    sans-serif;
+  color: var(--text-primary);
+  background: var(--bg);
+  line-height: 1.6;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button {
+  font-family: inherit;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-secondary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}

@@ -1,0 +1,157 @@
+/* ==========================================
+   Layouts Browse Page
+   ========================================== */
+
+.layouts-page {
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+.company-context-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--primary);
+  background: var(--primary-soft);
+  border-radius: 8px;
+  white-space: nowrap;
+}
+
+.layouts-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.layout-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 22px;
+  transition: all 0.25s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.layout-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.layout-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.layout-card-badge {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.78rem;
+  font-weight: 500;
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+
+.layout-card-name {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 6px;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.layout-card-name:hover {
+  color: var(--primary);
+}
+
+/* Plot Status Bar */
+.plot-status-bar {
+  display: flex;
+  height: 6px;
+  border-radius: 3px;
+  overflow: hidden;
+  gap: 2px;
+  margin-top: 16px;
+}
+
+.status-segment {
+  border-radius: 3px;
+  min-width: 4px;
+}
+
+.status-segment.available {
+  background: #10b981;
+}
+
+.status-segment.reserved {
+  background: #f59e0b;
+}
+
+.status-segment.sold {
+  background: #ef4444;
+}
+
+.status-segment.empty {
+  background: var(--border);
+}
+
+.plot-status-legend {
+  display: flex;
+  gap: 16px;
+  margin-top: 10px;
+  font-size: 0.75rem;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--text-muted);
+}
+
+.legend-item::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.legend-item.available::before { background: #10b981; }
+.legend-item.reserved::before { background: #f59e0b; }
+.legend-item.sold::before { background: #ef4444; }
+
+/* Footer */
+.layout-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+
+.btn-sm {
+  padding: 7px 14px;
+  font-size: 0.82rem;
+}
+
+@media (max-width: 1024px) {
+  .layouts-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .layouts-grid {
+    grid-template-columns: 1fr;
+  }
+}

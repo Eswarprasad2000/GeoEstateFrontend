@@ -1,0 +1,4 @@
+/* App-level styles - minimal reset for GeoEstate */
+#root {
+  min-height: 100vh;
+}
